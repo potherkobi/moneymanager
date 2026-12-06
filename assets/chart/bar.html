@@ -1,0 +1,85 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Bar Chart</title>
+		<script src="../js/jquery-3.5.1.min.js"></script>
+		<script src="highcharts.js"></script>
+		<script src="no-data-to-display.js"></script>
+	</head>
+	<body style="margin:0px">
+			<div id="container" style="height: 300px; margin:auto"></div>
+	<script>
+	
+	window.onload = function(){
+		window.androidActivity.drawChart();
+	}
+
+	
+	var drawChart = function(data) {
+		
+		$("#container").css( { height: window.innerHeight +"px"} );
+		 $("#container").highcharts({
+		        chart: {
+		            type: 'bar'
+		        },
+		        title: {
+		            text: ''
+		        },
+		        xAxis: {
+		            categories: data.categories,
+		            lineColor: "rgba(213,213,213,1)",
+		            labels : {
+		            	style : {
+		            		fontSize : 9
+		            	}
+		            }
+		        },
+		        yAxis: {
+		        	lineWidth: 1,
+		            min: 0,
+		            title: {
+		                text: '',
+		                align: 'high'
+		            },
+		            opposite:true,
+		            gridLineColor: "rgba(213,213,213,1)",
+		            gridLineWidth: 1,
+		            labels: {
+		                overflow: 'justify'
+		            }
+		        },
+		        plotOptions: {
+		            bar: {
+		                dataLabels: {
+		                    enabled: true,
+		                    align: 'right',
+		                    x: -10
+		                }
+		            }
+		        },
+		        credits: {
+		            enabled: false
+		        },
+		        legend: {
+		        	 enabled: false
+		        },
+		        series: data.series,
+		        lang: {
+		            noData: data.nodata
+		        },
+		        noData: {
+					style: {
+						fontWeight: 'normal',
+						fontSize: '15px',
+						color: '#8d8d8d'
+					}
+		        } 
+		    });
+	}
+	
+/* 	var data = {"nodata":"데이터가 없습니다.","series":[{"data":[],"name":"금액", type: "line"}],"categories":[]};
+	drawChart(data); */
+	</script>
+	</body>
+</html>

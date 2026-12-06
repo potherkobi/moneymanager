@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Bar Chart</title>
+  <script src="../js/jquery-3.5.1.min.js"></script>
+  <script src="highcharts.js"></script>
+  <script src="no-data-to-display.js"></script>
+</head>
+<body style="margin:0px">
+<div id="container" style="min-width: 350px; height: 190px; margin:auto"></div>
+<script>
+	
+	window.onload = function(){
+		window.androidActivity.drawChart();
+	}
+
+
+
+	
+	var drawChart = function(data) {
+
+		$("#container").css( { height: window.innerHeight +"px"} );
+		
+	    $("#container").highcharts({
+	        chart: {
+	            type: 'column'
+	        },
+	        credits:{
+		    	   enabled : false
+		    },
+ 	        title: {
+	            text: ''
+	        }, 
+	        xAxis: {
+	            categories: data.categories
+	        },
+	        yAxis: {
+	            min: 0,
+ 	            title: {
+	                text: ''
+	            },
+	            gridLineColor: "rgba(213,213,213,1)",
+	            gridLineWidth: 1
+	        },
+	        tooltip: {
+	            headerFormat: '<span style="font-size:12px">{point.key}</span><table>',
+	            pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+	                '<td style="padding:0"><b>{point.y}</b></td></tr>',
+	            footerFormat: '</table>',
+	            shared: true,
+	            useHTML: true
+	        },
+	        legend: {
+	        	 enabled: false
+	        },
+	        plotOptions: {
+	            column: {
+	                grouping: false,
+                  shadow: false,
+	                borderWidth: 0
+	            },
+	            series: {
+	                animation: false
+	            }
+	        },
+	        series: data.series,
+	        lang: {
+	            noData: data.nodata
+	        },
+	        noData: {
+	            style: {
+	                fontWeight: 'normal',
+	                fontSize: '15px',
+	                color: '#8d8d8d'
+	            }
+	        } 
+	    });
+	};
+	
+
+	   
+
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Bar Chart</title>
+  <script src="../js/jquery-3.5.1.min.js"></script>
+  <script src="highcharts.js"></script>
+  <script src="no-data-to-display.js"></script>
+</head>
+<body style="margin:0px">
+<div id="container" style="min-width: 360px; height: 190px; margin:auto"></div>
+<script>
+	window.onload = function(){
+		window.androidActivity.drawChart();
+	}
+
+	var drawChart = function(data) {
+
+		$("#container").css( { height: window.innerHeight +"px"} );
+
+      const plotBackgroundColor = data.plotBackgroundColor ? data.plotBackgroundColor : '#F7FAF7';
+      const borderColor = data.borderColor ? data.borderColor : '#D5D5D5';
+      const baseColor = data.baseColor ? data.baseColor : '#FFFFFF';
+      const textMediumColor = data.textMediumColor ? data.textMediumColor : '#7B7B7B';
+      const activeColor = data.activeColor ? data.activeColor : '#FF6255';
+
+	    $("#container").highcharts({
+
+	        chart: {
+	          type: 'line',
+	          backgroundColor: baseColor,
+	          plotBackgroundColor: plotBackgroundColor,
+	          spacingTop: 0,
+	          spacingLeft: 0,
+	          spacingRight: 0,
+	          marginRight: 0,
+	          marginLeft: 44
+	        },
+
+	        credits:{
+		    	   enabled : false
+		      },
+ 	        title: {
+	            text: ''
+	        }, 
+	        xAxis: {
+	            categories: data.categories,
+	            gridLineColor: borderColor,
+	            lineColor: borderColor,
+	            tickLength: 0,
+	            labels: {
+	              rotation: 0,
+	              style : {
+	                fontSize: "10px",
+	                color: textMediumColor
+	              }
+	            }
+	        },
+	        yAxis: {
+	            min: 0,
+ 	            title: {
+	                text: ''
+	            },
+	            lineColor: borderColor,
+	            lineWidth: 1,
+	            gridLineColor: borderColor,
+	            gridLineWidth: 1,
+	            tickPixelInterval: 43,
+	            endOnTick: false,
+	            maxPadding: 0.4,
+	            labels: {
+	              style : {
+	              fontSize: "10px",
+	              color: textMediumColor
+	              }
+	            }
+	        },
+	        tooltip: {
+	            enabled: false
+	        },
+	        legend: {
+	        	 enabled: false
+	        },
+	        plotOptions: {
+	            column: {
+	                grouping: false,
+                  shadow: false,
+	                borderWidth: 0
+	            },
+	            series: {
+	                animation: false,
+	                states: {
+	                  hover: {
+	                  enabled: false
+	                  }
+	                },
+	                point: {
+                    events: {
+                        click: function () {
+                            window.androidActivity.callAndroid(this.category);
+                      }
+                    }
+                  },
+                  marker: {
+                    states: {
+                      select: {
+                        enabled: true,
+                        fillColor: baseColor,
+                        lineColor: activeColor
+                      }
+                    }
+                  }
+	              }
+	        },
+	        series: data.series,
+	        lang: {
+	            noData: data.nodata
+	        },
+	        noData: {
+	            style: {
+	                fontWeight: 'normal',
+	                fontSize: '15px',
+	                color: baseColor
+	            }
+	        } 
+	    });
+	};
+	
+	var selectChart = function(index) {
+    var chart = $("#container").highcharts();
+    chart.series[1].data[index].select(true, false);
+	};
+
+
+
+
+
+
+</script>
+</body>
+</html>

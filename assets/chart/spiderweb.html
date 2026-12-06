@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Bar Chart</title>
+		<script src="../js/jquery-3.5.1.min.js"></script>
+		<script src="highcharts.js"></script>
+		<script src="highcharts-more.js"></script>
+		<script src="no-data-to-display.js"></script>
+		
+	</head>
+	<body style="margin:0px">
+			<div id="container" style="height: 300px; margin:auto"></div>
+	<script>
+
+	window.onload = function(){
+		window.androidActivity.drawChart();
+	}
+
+	
+	var drawChart = function(data) {
+		
+		$("#container").css( { height: window.innerHeight +"px"} );
+		
+		$("#container").highcharts({
+
+	        chart: {
+	            polar: true,
+	            type: 'line'
+	        },
+	        credits: {
+	            enabled: false
+	        },
+
+	        title: {
+	            text: '',
+	            x: -80
+	        },
+
+	        pane: {
+	            size: '80%'
+	        },
+
+	        xAxis: {
+	            categories: data.categories,
+	            tickmarkPlacement: 'on',
+	            lineWidth: 0
+	        },
+
+	        yAxis: {
+	            gridLineInterpolation: 'polygon',
+	            lineWidth: 0,
+	            min: 0
+	        },
+
+	        tooltip: {
+	            shared: true,
+	            pointFormat: '<span style="color:{series.color}">{series.name}: <b>{point.y:,.0f}</b><br/>'
+	        },
+
+	        series: data.series,
+	        lang: {
+	            noData: data.nodata
+	        },
+	        noData: {
+	            style: {
+	                fontWeight: 'normal',
+	                fontSize: '15px',
+	                color: '#8d8d8d'
+	            }
+	        } 
+
+	    });
+	}
+	
+   
+/* 	var data = {"series":[{"data":[1580000.0,22500.0,5689.0,3580.0],"pointPlacement":"on","name":"금액"}],"categories":["사회생활","식사","생활용품","자기계발"]};
+   drawChart(data);  */
+	</script>
+	</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Bar Chart</title>
+  <script src="../js/jquery-3.5.1.min.js"></script>
+  <script src="highcharts.js"></script>
+  <script src="no-data-to-display.js"></script>
+</head>
+<body style="margin:0px">
+<div id="container" style="min-width: 360px; height: 100%; margin:auto"></div>
+<script>
+	
+	window.onload = function(){
+		window.androidActivity.drawChart();
+	}
+	
+	var drawChart = function(data) {
+
+	  $("#container").css( { height: window.innerHeight +"px"} );
+
+		// $("#container").css( { height: $(window).height() +"px"} );
+
+		const plotBackgroundColor = data.plotBackgroundColor ? data.plotBackgroundColor : '#F7F7FA';
+		const tooltipBackgroundColor = data.tooltipBackgroundColor ? data.tooltipBackgroundColor : 'rgba(255,255,255,0.9)';
+    const tooltipTextColor = data.tooltipTextColor ? data.tooltipTextColor : '#FFFFFF'; // base
+    const borderColor = data.borderColor ? data.borderColor : '#D5D5D5';
+    const baseColor = data.baseColor ? data.baseColor : '#FFFFFF';
+    const textMediumColor = data.textMediumColor ? data.textMediumColor : '#7B7B7B';
+
+		const xAxisVisible = data.xAxisVisible;
+
+		const valuePrefix = data.valuePrefix ? data.valuePrefix : ''; // 화폐 단위(앞)
+    const valueSuffix = data.valueSuffix ? data.valueSuffix : ''; // 화폐 단위(뒤)
+
+    const inColorHighlight = data.inColorHighlight ? data.inColorHighlight : '#1F88FF';
+    const outColorHighlight = data.outColorHighlight ? data.outColorHighlight : '#FF603B';
+
+
+  	// data.series.forEach((value, index) => {
+		//		if(value.inoutIndicator === 1) {
+		//				value.states = inStates
+		//		} else {
+		//				value.states = outStates
+		//		}
+		// });
+
+	    $('#container').highcharts({
+	        chart: {
+	            type: 'column',
+	            backgroundColor: baseColor,
+	            plotBackgroundColor: plotBackgroundColor,
+	            plotBorderColor: borderColor,
+	            plotBorderWidth: 1,
+	            spacingTop: 0,
+	            spacingLeft: 0,
+	          	spacingRight: 0,
+            	marginRight: 0,
+            	marginTop: 15,
+            	marginLeft: 44
+	        },
+	        credits:{
+		    	   enabled : false
+		    	},
+ 	        title: {
+	            text: ''
+	        }, 
+	        xAxis: {
+	        		visible: xAxisVisible,
+	            categories: data.categories,
+	            gridLineColor: borderColor,
+	            lineColor: borderColor,
+              tickLength: 0
+	        },
+	        yAxis: {
+	            min: 0,
+ 	            title: {
+	                text: ''
+	            },
+	            gridLineColor: borderColor,
+	            gridLineWidth: 1,
+	            lineColor: borderColor,
+	            lineWidth: 1,
+	            labels: {
+	            	align: 'right',
+	              x: -5,
+	              style : {
+	              fontSize: "10px",
+	              color: textMediumColor
+	              }
+	            }
+	        },
+	        tooltip: {
+/*	        headerFormat: '<table>',
+	          pointFormat: '<tr>' +
+	              '<td style="color:#7b7b7b;padding:0">{series.name}&nbsp;</td>' +
+	              '<td style="color:{point.color};padding:0">{point.y}</td>' +
+	              '</tr>',
+	          footerFormat: '</table>',     */
+
+	          formatter: function () {
+            const inColor = this.points[0].series.color === "rgba(255,96,59,0.4)" ? "#FF603B" : "#1F88FF";
+            return this.points.reduce(function (s, point, i) {
+            const outColor = point.series.color === "rgba(31,136,255,0.4)" ? "#1F88FF" : "#FF603B";
+            if(i>0)
+            s += '<br/>' + '<font color=' + tooltipTextColor + '>' + point.series.name + '</font>&nbsp;' + '<font color = ' + outColor + '>' + valuePrefix + numberWithCommas(point.y) + valueSuffix + '</font>'
+              return s;
+              }, '<font color=' + tooltipTextColor + '>' + this.points[0].series.name + '</font>&nbsp;' + '<font color = ' + inColor + '>' + valuePrefix + numberWithCommas(this.y) + valueSuffix + '</font>');
+            },
+	          shared: true,
+	          shadow: false,
+						orderRadius: 10,
+	          borderWidth: 0,
+	          padding: 3,
+	          backgroundColor: tooltipBackgroundColor,
+	          useHTML: true
+	        },
+	        legend: {
+	        	 enabled: false
+	        },
+	        plotOptions: {
+	            column: {
+	                pointPadding: 0.2,
+	                borderWidth: 0,
+	            },
+	            series: {
+	                animation: false,
+	            }
+	        },
+	        series: data.series,
+	        lang: {
+	            noData: data.nodata
+	        },
+	        noData: {
+	            style: {
+	                fontWeight: 'normal',
+	                fontSize: '15px',
+	                color: tooltipTextColor
+	            }
+	        } 
+	    });
+	};
+	
+/*    		var data = {};
+		data.categories = ['2014/01', '02', '03', '04', '05', '06'];
+		data.series = [{
+			name: '수입',
+			color: 'red',
+			data: [1000, 3000, 12000, 200000, 100000, 15000]
+		},{
+			name: '지출',
+			color: 'blue',
+			data: [1000, 3000, 12000, 200000, 100000, 15000]
+		}];
+			
+	   var style = { height: "190px"};
+	   
+	   drawChart(data, style);  */
+
+
+<!-- Custom 툴팁에서 쓰일 천 단위 seperator -->
+function numberWithCommas(x) {
+    return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
+</body>
+</html>
